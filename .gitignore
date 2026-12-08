@@ -1,0 +1,10 @@
+build/
+dist/
+signed/
+*.obj
+*.res
+*.pdb
+*.exp
+*.lib
+*.cer
+.DS_Store

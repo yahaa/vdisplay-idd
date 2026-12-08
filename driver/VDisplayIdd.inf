@@ -1,0 +1,72 @@
+;
+; VDisplayIdd.inf — vdisplay-idd Virtual Display Adapter (UMDF2 + IddCx)
+;
+
+[Version]
+Signature="$Windows NT$"
+Class=Display
+ClassGuid={4D36E968-E325-11CE-BFC1-08002BE10318}
+ClassVer=2.0
+Provider=%ManufacturerName%
+CatalogFile=VDisplayIdd.cat
+DriverVer=12/08/2026,0.1.0.0
+PnpLockdown=1
+
+[Manufacturer]
+%ManufacturerName%=Standard,$ARCH$
+
+[Standard.$ARCH$]
+%DeviceName%=VDisplayIdd_Install, Root\VDisplayIdd
+%DeviceName%=VDisplayIdd_Install, VDisplayIdd
+
+[VDisplayIdd_Install.NT]
+CopyFiles=UMDriverCopy
+FeatureScore=F9
+
+[VDisplayIdd_Install.NT.HW]
+AddReg=VDisplayIdd_HW_AddReg
+
+[VDisplayIdd_HW_AddReg]
+HKR,,"UpperFilters",0x00010008,"IndirectKmd"
+HKR,"WUDF","DeviceGroupId",0x00000000,"VDisplayIddGroup"
+HKR,,Security,,"D:P(A;;GA;;;SY)(A;;GA;;;BA)(A;;GA;;;LS)(A;;GRGW;;;IU)"
+
+[VDisplayIdd_Install.NT.Services]
+AddService=WUDFRd,0x000001fa,WUDFRD_ServiceInstall
+
+[VDisplayIdd_Install.NT.Wdf]
+UmdfService=VDisplayIdd,VDisplayIdd_Install_Wdf
+UmdfServiceOrder=VDisplayIdd
+UmdfKernelModeClientPolicy=AllowKernelModeClients
+UmdfHostProcessSharing=ProcessSharingDisabled
+UmdfFileObjectPolicy=AllowNullAndUnknownFileObjects
+
+[VDisplayIdd_Install_Wdf]
+UmdfLibraryVersion=2.25.0
+ServiceBinary=%12%\UMDF\VDisplayIdd.dll
+UmdfExtensions=IddCx0102
+
+[WUDFRD_ServiceInstall]
+DisplayName=%WudfRdDisplayName%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%12%\WUDFRd.sys
+
+[DestinationDirs]
+UMDriverCopy=12,UMDF
+
+[UMDriverCopy]
+VDisplayIdd.dll
+
+[SourceDisksNames]
+1 = %DiskName%
+
+[SourceDisksFiles]
+VDisplayIdd.dll=1
+
+[Strings]
+ManufacturerName="vdisplay-idd Contributors"
+DiskName="vdisplay-idd Virtual Display Installation Disk"
+WudfRdDisplayName="Windows Driver Foundation - User-mode Driver Framework Reflector"
+DeviceName="vdisplay-idd Virtual Display Adapter"

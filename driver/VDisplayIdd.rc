@@ -1,0 +1,42 @@
+#include <verrsrc.h>
+
+#ifdef VDISPLAY_USE_GEN_VERSION
+#include "version_gen.h"
+#endif
+
+#ifndef VDISPLAY_VER_COMMA
+#define VDISPLAY_VER_COMMA 0,1,0,0
+#endif
+
+#ifndef VDISPLAY_VER_STR
+#define VDISPLAY_VER_STR "0.1.0.0"
+#endif
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION VDISPLAY_VER_COMMA
+ PRODUCTVERSION VDISPLAY_VER_COMMA
+ FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+ FILEFLAGS 0x0L
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_DLL
+ FILESUBTYPE VFT2_DRV_DISPLAY
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName",      "vdisplay-idd Contributors\0"
+            VALUE "FileDescription",  "vdisplay-idd UMDF2 Indirect Display Driver\0"
+            VALUE "FileVersion",      VDISPLAY_VER_STR "\0"
+            VALUE "InternalName",     "VDisplayIdd.dll\0"
+            VALUE "LegalCopyright",   "Copyright (c) 2026 yahaa and vdisplay-idd contributors\0"
+            VALUE "OriginalFilename", "VDisplayIdd.dll\0"
+            VALUE "ProductName",      "vdisplay-idd\0"
+            VALUE "ProductVersion",   VDISPLAY_VER_STR "\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END
